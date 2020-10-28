@@ -12,3 +12,15 @@
 - A redux store is created
 - Firebase is initialised with its configuration and firestore is linked with firebase so that user profile is also shown in firebase property of the store.
 - `App` is enclosed with redux firebase provider(due to new syntax...earlier it wasn't required) which is further enclosed with `Provider` which allows the store to get linked with the complete web application.
+
+
+---
+### How cloud functions work? 
+- For that, we need to initialise firebase in the terminal which creates a folder named **functions** in the root directory of the projects.
+- Inside that folder, we need to edit the index.js file for required functionality
+- We export different functions which run when triggers by some event.
+- In this project, namely three functions are defined which have their respective events for getting fired
+  - event.createProject
+  - event.newUser
+  - event.updateProject
+- `CreateNotification` adds the notification object received from the three export functions and adds the object in firestore in notification collection from where our notification panel extracts the notifications to show
